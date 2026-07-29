@@ -84,7 +84,7 @@ export function useVoice({ onFinalTranscript }: UseVoiceOptions) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 1.0;
     utterance.pitch = 1.08; // slightly warmer/friendlier
-    utterance.voice = pickFriendlyFemaleVoice();
+    utterance.voice = pickFriendlyFemaleVoice() ?? null;
 
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => {
